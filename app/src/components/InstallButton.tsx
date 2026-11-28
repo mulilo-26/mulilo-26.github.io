@@ -39,7 +39,7 @@ export function InstallButton() {
     <button
       type="button"
       onClick={install}
-      className="text-left font-serif text-sm text-muted transition-colors hover:text-accent"
+      className="underline-offset-4 hover:underline"
     >
       Install app
     </button>

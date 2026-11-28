@@ -1,48 +1,41 @@
 @import "tailwindcss";
 
-/*
- * Newsreader, self-hosted (SIL Open Font License).
- * A bookish serif does most of the talking; system sans is kept for
- * small interface labels, and mono only for figures and captions.
- */
+/* Source Sans 3, self-hosted (SIL Open Font License). */
 @font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/Newsreader-Regular.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Source Sans 3";
+  src: url("/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/Newsreader-Italic.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Source Sans 3";
+  src: url("/fonts/source-sans-3-latin-wght-italic.woff2") format("woff2");
+  font-weight: 200 900;
   font-style: italic;
   font-display: swap;
 }
 
 /*
- * Design tokens — printed matter, not a dashboard.
+ * Design tokens: neutral grey, light type, photography-led.
  * Tailwind v4 reads --color-* / --font-* and generates utilities:
  *   --color-bg -> bg-bg, text-bg, border-bg
- *   --font-serif -> font-serif
+ *   --font-sans -> font-sans
  */
 @theme {
-  --color-bg: oklch(0.966 0.012 84);
-  --color-surface: oklch(0.936 0.015 84);
-  --color-raised: oklch(0.905 0.017 84);
-  --color-border: oklch(0.83 0.018 80);
-  --color-text: oklch(0.235 0.018 62);
-  --color-muted: oklch(0.44 0.02 66);
-  --color-accent: oklch(0.515 0.15 40);
-  --color-accent-dim: oklch(0.79 0.055 45);
+  --color-bg: #e0e0e0;
+  --color-surface: #d6d6d6;
+  --color-raised: #cccccc;
+  --color-border: #c4c4c4;
+  --color-text: #111111;
+  --color-muted: #3d3d3d;
+  --color-accent: #000000;
+  --color-accent-dim: #9a9a9a;
 
   --font-sans:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
-  --font-serif:
-    "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino,
-    "Book Antiqua", Georgia, "Times New Roman", serif;
+    "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI",
+    Roboto, Arial, sans-serif;
   --font-mono:
     ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono",
     monospace;
@@ -58,14 +51,14 @@ html {
 
 html.dark {
   color-scheme: dark;
-  --color-bg: oklch(0.19 0.012 65);
-  --color-surface: oklch(0.235 0.014 65);
-  --color-raised: oklch(0.27 0.016 65);
-  --color-border: oklch(0.35 0.018 65);
-  --color-text: oklch(0.93 0.012 84);
-  --color-muted: oklch(0.69 0.014 80);
-  --color-accent: oklch(0.73 0.13 45);
-  --color-accent-dim: oklch(0.44 0.07 45);
+  --color-bg: #17181a;
+  --color-surface: #202124;
+  --color-raised: #2a2b2f;
+  --color-border: #38393d;
+  --color-text: #eeeeee;
+  --color-muted: #bdbdbd;
+  --color-accent: #ffffff;
+  --color-accent-dim: #6b6c70;
 }
 
 body {
@@ -73,7 +66,8 @@ body {
   min-height: 100dvh;
   background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
+  font-weight: 300;
   font-synthesis-weight: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -83,8 +77,8 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 300;
 }
 
 ::selection {
@@ -98,20 +92,90 @@ h4 {
   border-radius: 1px;
 }
 
-/* Paper grain. Kept very quiet so it reads as stock, not a filter. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Thin, rounded, widely tracked buttons. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.75rem 2.5rem;
+  border: 1px solid var(--color-accent-dim);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
 }
 
-html.dark body::after {
-  opacity: 0.035;
-  filter: invert(1);
+.pill:hover {
+  border-color: var(--color-text);
+  background-color: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
+.pill:focus-visible {
+  border-radius: 999px;
+}
+
+/* Large light headings with tight tracking. */
+.display {
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* Scroll and load transitions, only for visitors who allow motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transition:
+      opacity 0.9s ease,
+      transform 0.9s var(--ease-out-soft);
+  }
+
+  .reveal-up {
+    transform: translateY(2rem);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .onload-up {
+    animation: onload-up 1s var(--ease-out-soft) both;
+  }
+
+  .onload-in {
+    animation: onload-in 1.4s ease both;
+  }
+}
+
+@keyframes onload-up {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes onload-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Project artwork sits on a dark "photograph" in both themes. */
+.art-panel {
+  --color-surface: #25282d;
+  --color-border: rgb(255 255 255 / 0.4);
+  --color-accent: #e3a47a;
+  --color-accent-dim: rgb(255 255 255 / 0.45);
+  color: #e6e6e6;
+  background: linear-gradient(150deg, #4a5560, #23262b 55%, #3a2c24);
 }
 
 /* A hairline that behaves like a printed rule rather than a box edge. */

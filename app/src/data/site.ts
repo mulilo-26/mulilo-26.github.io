@@ -11,6 +11,8 @@ export const site = {
   cvPath: '/resume/emmanuel-mulilo-cv.pdf',
   cvAvailable: true,
   location: 'Copperbelt, Zambia',
+  /** Swap for your own photo, e.g. '/banner.jpg' placed in app/public/. */
+  bannerImage: '/banner.svg',
   github: 'https://github.com/mulilo-26',
   linkedin: 'https://www.linkedin.com/in/emmanuel-mulilo-7b3078191/',
   url: 'https://mulilo-26.github.io',

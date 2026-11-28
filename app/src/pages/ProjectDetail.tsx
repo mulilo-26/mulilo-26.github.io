@@ -9,10 +9,10 @@ import NotFound from './NotFound'
 function MetaRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-border py-2.5">
-      <dt className="font-sans text-[9px] tracking-[0.14em] text-muted uppercase">
+      <dt className="text-xs tracking-[0.14em] text-muted uppercase">
         {label}
       </dt>
-      <dd className="text-right text-sm">{value}</dd>
+      <dd className="text-right text-base">{value}</dd>
     </div>
   )
 }
@@ -31,8 +31,8 @@ function Block({
   return (
     <section id={id} className="scroll-mt-24">
       <div className="flex items-baseline gap-3 border-b border-border pb-2">
-        <span className="font-mono text-[10px] text-accent">{index}</span>
-        <h2 className="font-serif text-2xl tracking-tight">{title}</h2>
+        <span className="font-mono text-xs text-accent">{index}</span>
+        <h2 className="text-2xl tracking-tight">{title}</h2>
       </div>
       <div className="mt-4 space-y-4">{children}</div>
     </section>
@@ -65,7 +65,7 @@ export default function ProjectDetail() {
     <article className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
       <Link
         to="/work"
-        className="group inline-flex items-baseline gap-2 border-b border-transparent pb-0.5 font-sans text-[10px] tracking-[0.14em] text-muted uppercase transition-colors hover:border-accent hover:text-accent"
+        className="group inline-flex items-baseline gap-2 border-b border-transparent pb-0.5 text-xs tracking-[0.14em] text-muted uppercase transition-colors hover:border-accent hover:text-accent"
       >
         <span
           aria-hidden="true"
@@ -77,19 +77,19 @@ export default function ProjectDetail() {
       </Link>
 
       <header className="mt-8 max-w-3xl">
-        <p className="font-sans text-[10px] tracking-[0.22em] text-accent uppercase">
+        <p className="text-xs tracking-[0.22em] text-accent uppercase">
           {project.discipline}
         </p>
-        <h1 className="mt-4 font-serif text-5xl leading-[0.95] tracking-[-0.03em] text-balance sm:text-7xl">
+        <h1 className="mt-4 text-5xl leading-[0.95] tracking-[-0.03em] text-balance sm:text-7xl">
           {project.title}
         </h1>
-        <p className="mt-5 font-serif text-xl leading-snug text-muted">
+        <p className="mt-5 text-xl leading-snug text-muted">
           {project.subtitle}
         </p>
       </header>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_280px] lg:gap-12">
-        <ProjectCover project={project} />
+        <ProjectCover project={project} className="aspect-[4/3]" />
 
         <aside className="space-y-7">
           <dl className="border-t border-border">
@@ -107,10 +107,10 @@ export default function ProjectDetail() {
             <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
               {project.metrics.map((metric) => (
                 <div key={metric.label} className="border-t border-border pt-2">
-                  <dt className="font-sans text-[8px] tracking-[0.14em] text-muted uppercase">
+                  <dt className="text-xs tracking-[0.14em] text-muted uppercase">
                     {metric.label}
                   </dt>
-                  <dd className="mt-1 font-serif text-xl text-accent">
+                  <dd className="mt-1 text-xl text-accent">
                     {metric.value}
                   </dd>
                 </div>
@@ -119,10 +119,10 @@ export default function ProjectDetail() {
           )}
 
           <div>
-            <p className="font-sans text-[9px] tracking-[0.16em] text-accent uppercase">
+            <p className="text-xs tracking-[0.16em] text-accent uppercase">
               Stack
             </p>
-            <p className="mt-2 font-serif text-sm leading-relaxed text-muted">
+            <p className="mt-2 text-base leading-relaxed text-muted">
               {project.stack.join(' · ')}
             </p>
           </div>
@@ -134,7 +134,7 @@ export default function ProjectDetail() {
                   href={project.links.live}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-serif text-sm text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+                  className="text-base text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
                 >
                   Live site ↗
                 </a>
@@ -144,7 +144,7 @@ export default function ProjectDetail() {
                   href={project.links.repo}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-serif text-sm text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+                  className="text-base text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
                 >
                   Source ↗
                 </a>
@@ -161,9 +161,9 @@ export default function ProjectDetail() {
               <li key={section.id}>
                 <a
                   href={`#${section.id}`}
-                  className="group flex items-baseline gap-2 font-sans text-[10px] tracking-[0.12em] text-muted uppercase transition-colors hover:text-accent"
+                  className="group flex items-baseline gap-2 text-xs tracking-[0.12em] text-muted uppercase transition-colors hover:text-accent"
                 >
-                  <span className="font-mono text-[9px] text-accent">
+                  <span className="font-mono text-xs text-accent">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   {section.label}
@@ -196,10 +196,10 @@ export default function ProjectDetail() {
               {study.approach.map((step, index) => (
                 <li key={step.title}>
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-[10px] text-accent">
+                    <span className="font-mono text-xs text-accent">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <h3 className="font-serif text-lg">{step.title}</h3>
+                    <h3 className="text-lg">{step.title}</h3>
                   </div>
                   <p className="mt-2 pl-8 leading-relaxed text-muted">
                     {step.body}
@@ -210,7 +210,7 @@ export default function ProjectDetail() {
           </Block>
 
           <Block id="result" index="04" title="Result">
-            <blockquote className="border-l-2 border-accent pl-5 font-serif text-xl leading-snug text-balance italic">
+            <blockquote className="border-l-2 border-accent pl-5 text-xl leading-snug text-balance">
               {study.result}
             </blockquote>
           </Block>
@@ -225,10 +225,10 @@ export default function ProjectDetail() {
         to={`/work/${next.slug}`}
         className="group mt-20 block border-t border-border pt-8"
       >
-        <span className="font-sans text-[9px] tracking-[0.18em] text-muted uppercase">
+        <span className="text-xs tracking-[0.18em] text-muted uppercase">
           Next project
         </span>
-        <span className="mt-2 flex items-baseline justify-between gap-4 font-serif text-3xl tracking-tight transition-colors group-hover:text-accent sm:text-4xl">
+        <span className="mt-2 flex items-baseline justify-between gap-4 text-3xl tracking-tight transition-colors group-hover:text-accent sm:text-4xl">
           {next.title}
           <span
             aria-hidden="true"

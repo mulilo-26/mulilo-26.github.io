@@ -117,37 +117,32 @@ function Artwork({ slug }: { slug: string }) {
   )
 }
 
-export function ProjectCover({ project }: { project: Project }) {
-  const ordinal = String(project.order).padStart(2, '0')
+export function ProjectCover({
+  project,
+  className = '',
+}: {
+  project: Project
+  className?: string
+}) {
+  // A real image wins; the drawn artwork stands in until there is one.
+  if (project.cover) {
+    return (
+      <div className={`overflow-hidden ${className}`}>
+        <img
+          src={project.cover}
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-cover"
+        />
+      </div>
+    )
+  }
 
   return (
-    <div className="relative aspect-[4/3] overflow-hidden border border-border bg-surface transition-colors group-hover:border-accent/60">
-      <span
-        aria-hidden="true"
-        className="absolute -top-3 right-2 font-serif text-[8rem] leading-none text-text/[0.05] select-none sm:text-[9rem]"
-      >
-        {ordinal}
-      </span>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-2 border border-border/60"
-      />
-
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 400 300"
-        className="relative h-full w-full p-6 transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-1"
-      >
+    <div className={`art-panel overflow-hidden ${className}`}>
+      <svg aria-hidden="true" viewBox="0 0 400 300" className="h-full w-full p-4">
         <Artwork slug={project.slug} />
       </svg>
-
-      <span className="absolute top-3 left-3 font-mono text-[9px] tracking-[0.14em] text-muted uppercase">
-        Plate {ordinal}
-      </span>
-      <span className="absolute right-3 bottom-3 font-sans text-[9px] tracking-[0.14em] text-muted uppercase">
-        {project.discipline}
-      </span>
     </div>
   )
 }

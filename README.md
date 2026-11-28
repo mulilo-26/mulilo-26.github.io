@@ -48,12 +48,13 @@ The previous HTML5 UP site is preserved at the `v1-static` tag.
 ## Notes
 
 - Theme is light by default, stored in `localStorage` under `mulilo-theme`.
-- Body and display type is Newsreader (self-hosted); interface labels use the
-  system sans stack. Both are declared in `app/src/index.css`.
+- Type is Source Sans 3 (self-hosted), declared in `app/src/index.css`.
+- The layout is inspired by Story by HTML5 UP. To use your own banner photo, add
+  it to `app/public/` and change `bannerImage` in `app/src/data/site.ts`.
 - The service worker excludes `/resume/` and `*.pdf` from the SPA fallback so
   the CV downloads as a real PDF.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Newsreader is used under the SIL Open Font License;
-the licence text ships in `app/public/fonts/OFL-Newsreader.txt`.
+MIT — see [LICENSE](LICENSE). Source Sans 3 is used under the SIL Open Font License;
+the licence text ships in `app/public/fonts/OFL-SourceSans3.txt`.
