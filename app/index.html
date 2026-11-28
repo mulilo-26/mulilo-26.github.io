@@ -16,14 +16,13 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link
       rel="preload"
-      href="/fonts/SpaceGrotesk-Medium.ttf"
+      href="/fonts/Newsreader-Regular.woff2"
       as="font"
-      type="font/ttf"
+      type="font/woff2"
       crossorigin
     />
 
-    <meta name="theme-color" content="#0f1a14" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f7faf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#f6f1e7" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Emmanuel Mulilo" />
@@ -49,8 +48,10 @@
       /* Apply the saved theme before first paint to avoid a flash. */
       (function () {
         try {
-          if (localStorage.getItem('mulilo-theme') === 'light') {
-            document.documentElement.classList.add('light')
+          if (localStorage.getItem('mulilo-theme') === 'dark') {
+            document.documentElement.classList.add('dark')
+            var meta = document.querySelector('meta[name="theme-color"]')
+            if (meta) meta.setAttribute('content', '#211f1b')
           }
         } catch (e) {}
       })()

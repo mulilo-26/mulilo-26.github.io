@@ -39,7 +39,7 @@ export function InstallButton() {
     <button
       type="button"
       onClick={install}
-      className="rounded-sm border border-border px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+      className="text-left font-serif text-sm text-muted transition-colors hover:text-accent"
     >
       Install app
     </button>

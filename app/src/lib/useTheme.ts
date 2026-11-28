@@ -11,14 +11,18 @@ function readTheme(): Theme {
   } catch {
     /* storage can be unavailable in private modes */
   }
-  return 'dark'
+  return 'light'
 }
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(readTheme)
 
   useEffect(() => {
-    document.documentElement.classList.toggle('light', theme === 'light')
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#211f1b' : '#f6f1e7')
+
     try {
       localStorage.setItem(STORAGE_KEY, theme)
     } catch {

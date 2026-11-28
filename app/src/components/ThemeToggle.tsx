@@ -15,7 +15,7 @@ export function ThemeToggle({
       onClick={onToggle}
       aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
       aria-pressed={isLight}
-      className="grid h-9 w-9 place-items-center rounded-sm border border-border text-muted transition-colors hover:border-accent hover:text-accent"
+      className="grid h-8 w-8 place-items-center text-muted transition-colors hover:text-accent"
     >
       {isLight ? (
         <svg

@@ -118,30 +118,34 @@ function Artwork({ slug }: { slug: string }) {
 }
 
 export function ProjectCover({ project }: { project: Project }) {
+  const ordinal = String(project.order).padStart(2, '0')
+
   return (
-    <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-border bg-surface">
+    <div className="relative aspect-[4/3] overflow-hidden border border-border bg-surface transition-colors group-hover:border-accent/60">
+      <span
+        aria-hidden="true"
+        className="absolute -top-3 right-2 font-serif text-[8rem] leading-none text-text/[0.05] select-none sm:text-[9rem]"
+      >
+        {ordinal}
+      </span>
+
       <div
         aria-hidden="true"
-        className="absolute inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, var(--color-border) 1px, transparent 1px), linear-gradient(to bottom, var(--color-border) 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
-        }}
+        className="pointer-events-none absolute inset-2 border border-border/60"
       />
 
       <svg
         aria-hidden="true"
         viewBox="0 0 400 300"
-        className="relative h-full w-full transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
+        className="relative h-full w-full p-6 transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-1"
       >
         <Artwork slug={project.slug} />
       </svg>
 
-      <span className="absolute top-4 left-4 font-mono text-[11px] text-muted">
-        {String(project.order).padStart(2, '0')}
+      <span className="absolute top-3 left-3 font-mono text-[9px] tracking-[0.14em] text-muted uppercase">
+        Plate {ordinal}
       </span>
-      <span className="absolute right-4 bottom-4 font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
+      <span className="absolute right-3 bottom-3 font-sans text-[9px] tracking-[0.14em] text-muted uppercase">
         {project.discipline}
       </span>
     </div>

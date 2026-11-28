@@ -11,74 +11,93 @@ export default function Home() {
 
   return (
     <>
-      <section className="mx-auto max-w-6xl px-6 pt-14 pb-16 sm:pt-20 sm:pb-24">
-        <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr] lg:items-end">
+      <section className="mx-auto max-w-6xl px-6 pt-14 pb-16 sm:pt-24 sm:pb-20">
+        <div className="grid gap-12 lg:grid-cols-[1.55fr_0.7fr] lg:items-end">
           <div>
-            <p className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
+            <p className="font-sans text-[10px] tracking-[0.22em] text-accent uppercase">
               Computer Science · Data Analysis
             </p>
 
-            <h1 className="mt-6 text-[clamp(2.75rem,9vw,6.5rem)] leading-[0.92] font-semibold tracking-[-0.03em]">
+            <h1 className="mt-5 font-serif text-[clamp(3.25rem,11vw,7.5rem)] leading-[0.82] tracking-[-0.045em]">
               Emmanuel
               <br />
-              Mulilo
+              <span className="italic">Mulilo</span>
             </h1>
 
-            <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted">
+            <p className="mt-7 max-w-xl font-serif text-xl leading-snug text-balance text-text sm:text-2xl">
               {site.tagline}
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-3">
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
               <Link
                 to="/work"
-                className="rounded-sm bg-accent px-5 py-3 font-mono text-sm font-semibold text-bg transition-opacity hover:opacity-90"
+                className="group inline-flex items-baseline gap-3 border-b border-text pb-1 font-sans text-[11px] tracking-[0.14em] uppercase transition-colors hover:border-accent hover:text-accent"
               >
-                View work
+                Selected work
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  →
+                </span>
               </Link>
               <Link
                 to="/#contact"
-                className="rounded-sm border border-border px-5 py-3 font-mono text-sm text-muted transition-colors hover:border-accent hover:text-accent"
+                className="border-b border-transparent pb-1 font-sans text-[11px] tracking-[0.14em] text-muted uppercase transition-colors hover:border-accent hover:text-accent"
               >
                 Get in touch
               </Link>
             </div>
           </div>
 
-          <aside className="border border-border p-5">
-            <p className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
+          <aside className="border-l border-accent-dim pl-5 lg:pb-1">
+            <p className="font-sans text-[9px] tracking-[0.2em] text-accent uppercase">
               Currently
             </p>
-            <dl className="mt-4 space-y-3 font-mono text-xs">
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-muted">School</dt>
+            <dl className="mt-4 space-y-2.5 font-serif text-sm">
+              <div className="flex items-baseline justify-between gap-4 border-b border-border/70 pb-2">
+                <dt className="font-sans text-[9px] tracking-[0.14em] text-muted uppercase">
+                  School
+                </dt>
                 <dd className="text-right">{education.school}</dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-muted">Programme</dt>
+              <div className="flex items-baseline justify-between gap-4 border-b border-border/70 pb-2">
+                <dt className="font-sans text-[9px] tracking-[0.14em] text-muted uppercase">
+                  Programme
+                </dt>
                 <dd className="text-right">{education.degree}</dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-muted">Status</dt>
+              <div className="flex items-baseline justify-between gap-4 border-b border-border/70 pb-2">
+                <dt className="font-sans text-[9px] tracking-[0.14em] text-muted uppercase">
+                  Status
+                </dt>
                 <dd className="text-right text-accent">{education.status}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-muted">Based</dt>
+                <dt className="font-sans text-[9px] tracking-[0.14em] text-muted uppercase">
+                  Based
+                </dt>
                 <dd className="text-right">{site.location}</dd>
               </div>
             </dl>
+            <p className="mt-5 inline-block -rotate-1 border border-accent px-2.5 py-1 font-sans text-[8px] tracking-[0.16em] text-accent uppercase">
+              Open to internships
+            </p>
           </aside>
         </div>
 
-        <dl className="mt-16 grid grid-cols-3 border-y border-border">
+        <dl className="mt-16 grid grid-cols-3 border-t border-border pt-5">
           {stats.map((stat, index) => (
             <div
               key={stat.label}
-              className={`py-6 ${index > 0 ? 'border-l border-border pl-5' : ''}`}
+              className={`flex flex-col-reverse gap-2 ${
+                index > 0 ? 'border-l border-border pl-4 sm:pl-6' : ''
+              }`}
             >
-              <dt className="font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
+              <dt className="font-sans text-[9px] tracking-[0.16em] text-muted uppercase">
                 {stat.label}
               </dt>
-              <dd className="mt-2 font-mono text-2xl text-accent sm:text-3xl">
+              <dd className="font-serif text-3xl leading-none text-accent sm:text-4xl">
                 {stat.value}
               </dd>
             </div>
@@ -89,20 +108,28 @@ export default function Home() {
       <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20">
         <SectionLabel index="01">Selected work</SectionLabel>
 
-        <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+        <div className="grid gap-x-10 gap-y-16 md:grid-cols-2">
           {projects
             .filter((project) => project.featured)
-            .map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+            .map((project, index) => (
+              <div key={project.slug} className={index % 2 === 1 ? 'md:mt-16' : ''}>
+                <ProjectCard project={project} />
+              </div>
             ))}
         </div>
 
-        <div className="mt-14">
+        <div className="mt-16">
           <Link
             to="/work"
-            className="font-mono text-xs text-muted transition-colors hover:text-accent"
+            className="group inline-flex items-baseline gap-2 border-b border-border pb-1 font-sans text-[11px] tracking-[0.14em] text-muted uppercase transition-colors hover:border-accent hover:text-accent"
           >
-            All projects →
+            All projects
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            >
+              →
+            </span>
           </Link>
         </div>
       </section>
@@ -110,41 +137,37 @@ export default function Home() {
       <section id="about" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20">
         <SectionLabel index="02">About</SectionLabel>
 
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div className="space-y-5">
-            <p className="text-xl leading-relaxed text-balance">
+            <p className="font-serif text-2xl leading-snug text-balance first-letter:float-left first-letter:mr-3 first-letter:text-[4.5rem] first-letter:leading-[0.78] first-letter:text-accent">
               I&apos;m Emmanuel — a Computer Science student working between data
               analysis and the systems underneath it.
             </p>
-            <p className="text-muted">
+            <p className="leading-relaxed text-muted">
               Most of what I build starts with a measurement problem: a network that
               feels slow, a schema that duplicates records, a workflow full of
               friction. I would rather find the actual bottleneck than reach for a
               bigger tool.
             </p>
-            <p className="text-muted">
+            <p className="leading-relaxed text-muted">
               That is why the projects here run from an air-gapped AI assistant to a
               home network I eventually reverted. The common thread is the method,
               not the stack.
             </p>
           </div>
 
-          <div className="space-y-8">
+          <div className="border-t border-border">
             {skills.map((group) => (
-              <div key={group.label}>
-                <h3 className="font-mono text-[10px] tracking-[0.18em] text-accent uppercase">
+              <div
+                key={group.label}
+                className="grid gap-2 border-b border-border py-3 sm:grid-cols-[150px_1fr] sm:gap-6"
+              >
+                <h3 className="font-sans text-[9px] tracking-[0.16em] text-accent uppercase sm:pt-1">
                   {group.label}
                 </h3>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-sm border border-border px-2.5 py-1 font-mono text-[11px] text-muted"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <p className="font-serif text-sm leading-relaxed text-muted">
+                  {group.items.join(' · ')}
+                </p>
               </div>
             ))}
           </div>

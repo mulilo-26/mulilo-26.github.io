@@ -8,42 +8,33 @@ export function ProjectCard({ project }: { project: Project }) {
       <Link to={`/work/${project.slug}`} className="group block">
         <ProjectCover project={project} />
 
-        <div className="mt-5 flex items-start justify-between gap-4">
-          <h3 className="text-xl font-semibold tracking-tight transition-colors group-hover:text-accent sm:text-2xl">
+        <div className="mt-4 flex items-baseline justify-between gap-4">
+          <h3 className="font-serif text-2xl leading-tight tracking-tight transition-colors group-hover:text-accent sm:text-3xl">
             {project.title}
           </h3>
           <span
             aria-hidden="true"
-            className="mt-1 font-mono text-sm text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent"
+            className="font-mono text-sm text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent"
           >
             →
           </span>
         </div>
 
-        <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted">
+        <p className="mt-2 max-w-prose leading-relaxed text-muted">
           {project.subtitle}
         </p>
 
-        <ul className="mt-4 flex flex-wrap gap-1.5">
-          {project.stack.map((item) => (
-            <li
-              key={item}
-              className="rounded-sm border border-border px-2 py-0.5 font-mono text-[11px] text-muted"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
+        <p className="mt-3 font-sans text-[9px] tracking-[0.13em] text-muted uppercase">
+          {project.stack.join(' / ')}
+        </p>
       </Link>
 
       {project.metrics.length > 0 && (
-        <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-3">
+        <dl className="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-t border-border pt-3 font-sans text-[9px] tracking-[0.11em] uppercase">
           {project.metrics.map((metric) => (
             <div key={metric.label} className="flex items-baseline gap-2">
-              <dt className="font-mono text-[10px] tracking-wider text-muted uppercase">
-                {metric.label}
-              </dt>
-              <dd className="font-mono text-xs text-accent">{metric.value}</dd>
+              <dt className="text-muted">{metric.label}</dt>
+              <dd className="text-accent">{metric.value}</dd>
             </div>
           ))}
         </dl>

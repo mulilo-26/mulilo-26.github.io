@@ -17,8 +17,8 @@ export default defineConfig({
         short_name: 'E. Mulilo',
         description:
           'Computer Science student and data analyst. Local AI, database systems, and networking.',
-        theme_color: '#0f1a14',
-        background_color: '#0f1a14',
+        theme_color: '#f6f1e7',
+        background_color: '#f6f1e7',
         display: 'standalone',
         orientation: 'any',
         start_url: '/',

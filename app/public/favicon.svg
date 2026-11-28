@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Emmanuel Mulilo">
-  <rect width="64" height="64" rx="12" fill="#0f1a14"/>
-  <rect x="13" y="38" width="7" height="12" rx="1.6" fill="#2f4a3a"/>
-  <rect x="24" y="30" width="7" height="20" rx="1.6" fill="#2f4a3a"/>
-  <rect x="35" y="22" width="7" height="28" rx="1.6" fill="#2f4a3a"/>
-  <rect x="46" y="14" width="7" height="36" rx="1.6" fill="#4ade80"/>
+  <rect width="64" height="64" fill="#f6f1e7"/>
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#2b2620" stroke-width="1.5"/>
+  <path d="M17 46V19l15 19 15-19v27" fill="none" stroke="#2b2620" stroke-width="4.5"/>
+  <rect x="49" y="44" width="4" height="4" fill="#b34428"/>
 </svg>

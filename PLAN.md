@@ -13,7 +13,7 @@
 2. Make the site **content-driven** — adding a project is editing one file, not copy-pasting HTML.
 3. Ship a real **PWA** (installable, offline shell, update prompt).
 4. Look like the work of someone who understands systems: editorial layout, data-viz accents, restrained motion.
-5. Make project links **shareable** — correct preview cards on LinkedIn/WhatsApp/X.
+5. Make project links **shareable** — /correct preview cards on LinkedIn/WhatsApp/X.
 
 ### Non-goals
 

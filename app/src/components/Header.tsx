@@ -4,32 +4,37 @@ import { useTheme } from '../lib/useTheme'
 import { ThemeToggle } from './ThemeToggle'
 
 const linkBase =
-  'rounded-sm px-2 py-1 font-mono text-[13px] tracking-wide transition-colors'
+  'border-b border-transparent pb-0.5 font-sans text-[10px] tracking-[0.12em] uppercase transition-colors sm:text-[11px] sm:tracking-[0.13em]'
 
 export function Header() {
   const { theme, toggleTheme } = useTheme()
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:px-6">
+    <header className="sticky top-0 z-40 border-t-[3px] border-t-text border-b border-b-border bg-bg/90 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-6">
         <Link
           to="/"
-          className="flex shrink-0 items-center gap-2.5"
+          className="group flex shrink-0 items-baseline gap-2.5"
           aria-label={`${site.name} — home`}
         >
-          <span className="grid h-8 w-8 place-items-center rounded-sm bg-accent font-mono text-xs font-bold text-bg">
-            EM
+          <span className="font-serif text-lg leading-none tracking-tight transition-colors group-hover:text-accent sm:hidden">
+            E.M.
           </span>
-          <span className="hidden text-sm font-medium sm:block">{site.name}</span>
+          <span className="hidden font-serif text-xl leading-none tracking-tight transition-colors group-hover:text-accent sm:inline">
+            E. Mulilo
+          </span>
+          <span className="hidden font-sans text-[9px] tracking-[0.2em] text-muted uppercase sm:inline">
+            Portfolio
+          </span>
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
+        <nav aria-label="Primary" className="flex items-center gap-2.5 sm:gap-5">
           {nav.map((item) =>
             item.to.startsWith('/#') ? (
               <Link
                 key={item.to}
                 to={item.to}
-                className={`${linkBase} text-muted hover:text-accent`}
+                className={`${linkBase} text-muted hover:border-accent hover:text-accent`}
               >
                 {item.label}
               </Link>
@@ -40,8 +45,8 @@ export function Header() {
                 className={({ isActive }) =>
                   `${linkBase} ${
                     isActive
-                      ? 'text-accent'
-                      : 'text-muted hover:text-accent'
+                      ? 'border-accent text-text'
+                      : 'border-transparent text-muted hover:border-accent hover:text-accent'
                   }`
                 }
               >

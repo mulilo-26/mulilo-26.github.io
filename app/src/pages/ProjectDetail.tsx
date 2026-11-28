@@ -8,11 +8,11 @@ import NotFound from './NotFound'
 
 function MetaRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 py-2.5">
-      <dt className="font-mono text-[10px] tracking-[0.16em] text-muted uppercase">
+    <div className="flex items-baseline justify-between gap-4 border-b border-border py-2.5">
+      <dt className="font-sans text-[9px] tracking-[0.14em] text-muted uppercase">
         {label}
       </dt>
-      <dd className="text-right text-xs">{value}</dd>
+      <dd className="text-right text-sm">{value}</dd>
     </div>
   )
 }
@@ -30,12 +30,9 @@ function Block({
 }) {
   return (
     <section id={id} className="scroll-mt-24">
-      <div className="flex items-center gap-3">
-        <span className="font-mono text-[11px] text-accent">{index}</span>
-        <h2 className="font-mono text-[11px] tracking-[0.18em] text-muted uppercase">
-          {title}
-        </h2>
-        <span aria-hidden="true" className="h-px flex-1 bg-border" />
+      <div className="flex items-baseline gap-3 border-b border-border pb-2">
+        <span className="font-mono text-[10px] text-accent">{index}</span>
+        <h2 className="font-serif text-2xl tracking-tight">{title}</h2>
       </div>
       <div className="mt-4 space-y-4">{children}</div>
     </section>
@@ -68,26 +65,34 @@ export default function ProjectDetail() {
     <article className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
       <Link
         to="/work"
-        className="font-mono text-xs text-muted transition-colors hover:text-accent"
+        className="group inline-flex items-baseline gap-2 border-b border-transparent pb-0.5 font-sans text-[10px] tracking-[0.14em] text-muted uppercase transition-colors hover:border-accent hover:text-accent"
       >
-        ← All projects
+        <span
+          aria-hidden="true"
+          className="transition-transform duration-300 group-hover:-translate-x-1"
+        >
+          ←
+        </span>
+        All projects
       </Link>
 
       <header className="mt-8 max-w-3xl">
-        <p className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase">
+        <p className="font-sans text-[10px] tracking-[0.22em] text-accent uppercase">
           {project.discipline}
         </p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+        <h1 className="mt-4 font-serif text-5xl leading-[0.95] tracking-[-0.03em] text-balance sm:text-7xl">
           {project.title}
         </h1>
-        <p className="mt-4 text-lg text-muted">{project.subtitle}</p>
+        <p className="mt-5 font-serif text-xl leading-snug text-muted">
+          {project.subtitle}
+        </p>
       </header>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_300px] lg:gap-12">
+      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_280px] lg:gap-12">
         <ProjectCover project={project} />
 
-        <aside className="space-y-6">
-          <dl className="divide-y divide-border border-y border-border">
+        <aside className="space-y-7">
+          <dl className="border-t border-border">
             <MetaRow label="Role" value={project.role} />
             {project.year !== null && (
               <MetaRow label="Year" value={String(project.year)} />
@@ -99,13 +104,13 @@ export default function ProjectDetail() {
           </dl>
 
           {project.metrics.length > 0 && (
-            <dl className="grid grid-cols-2 gap-4">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
               {project.metrics.map((metric) => (
-                <div key={metric.label} className="border border-border p-3">
-                  <dt className="font-mono text-[9px] tracking-[0.14em] text-muted uppercase">
+                <div key={metric.label} className="border-t border-border pt-2">
+                  <dt className="font-sans text-[8px] tracking-[0.14em] text-muted uppercase">
                     {metric.label}
                   </dt>
-                  <dd className="mt-1 font-mono text-lg text-accent">
+                  <dd className="mt-1 font-serif text-xl text-accent">
                     {metric.value}
                   </dd>
                 </div>
@@ -114,19 +119,12 @@ export default function ProjectDetail() {
           )}
 
           <div>
-            <p className="font-mono text-[10px] tracking-[0.16em] text-muted uppercase">
+            <p className="font-sans text-[9px] tracking-[0.16em] text-accent uppercase">
               Stack
             </p>
-            <ul className="mt-2 flex flex-wrap gap-1.5">
-              {project.stack.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-sm border border-border px-2 py-0.5 font-mono text-[11px] text-muted"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-2 font-serif text-sm leading-relaxed text-muted">
+              {project.stack.join(' · ')}
+            </p>
           </div>
 
           {(project.links.repo || project.links.live) && (
@@ -136,7 +134,7 @@ export default function ProjectDetail() {
                   href={project.links.live}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono text-xs text-accent hover:underline"
+                  className="font-serif text-sm text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
                 >
                   Live site ↗
                 </a>
@@ -146,7 +144,7 @@ export default function ProjectDetail() {
                   href={project.links.repo}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono text-xs text-accent hover:underline"
+                  className="font-serif text-sm text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
                 >
                   Source ↗
                 </a>
@@ -156,16 +154,19 @@ export default function ProjectDetail() {
         </aside>
       </div>
 
-      <div className="mt-16 grid gap-12 lg:grid-cols-[180px_1fr]">
+      <div className="mt-16 grid gap-12 lg:grid-cols-[150px_1fr]">
         <nav aria-label="Case study sections" className="hidden lg:block">
-          <ul className="sticky top-24 space-y-2">
+          <ul className="sticky top-24 space-y-2.5">
             {sections.map((section, index) => (
               <li key={section.id}>
                 <a
                   href={`#${section.id}`}
-                  className="font-mono text-[11px] text-muted transition-colors hover:text-accent"
+                  className="group flex items-baseline gap-2 font-sans text-[10px] tracking-[0.12em] text-muted uppercase transition-colors hover:text-accent"
                 >
-                  {String(index + 1).padStart(2, '0')} {section.label}
+                  <span className="font-mono text-[9px] text-accent">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  {section.label}
                 </a>
               </li>
             ))}
@@ -182,7 +183,7 @@ export default function ProjectDetail() {
               {study.constraints.map((constraint) => (
                 <li
                   key={constraint}
-                  className="border-l border-accent-dim pl-4 text-muted"
+                  className="border-l border-accent-dim pl-4 leading-relaxed text-muted"
                 >
                   {constraint}
                 </li>
@@ -195,25 +196,27 @@ export default function ProjectDetail() {
               {study.approach.map((step, index) => (
                 <li key={step.title}>
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-[11px] text-accent">
+                    <span className="font-mono text-[10px] text-accent">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <h3 className="font-medium">{step.title}</h3>
+                    <h3 className="font-serif text-lg">{step.title}</h3>
                   </div>
-                  <p className="mt-2 pl-8 text-muted">{step.body}</p>
+                  <p className="mt-2 pl-8 leading-relaxed text-muted">
+                    {step.body}
+                  </p>
                 </li>
               ))}
             </ol>
           </Block>
 
           <Block id="result" index="04" title="Result">
-            <p className="border border-border bg-surface p-5 text-muted">
+            <blockquote className="border-l-2 border-accent pl-5 font-serif text-xl leading-snug text-balance italic">
               {study.result}
-            </p>
+            </blockquote>
           </Block>
 
           <Block id="retrospective" index="05" title="Retrospective">
-            <p className="text-muted">{study.retrospective}</p>
+            <p className="leading-relaxed text-muted">{study.retrospective}</p>
           </Block>
         </div>
       </div>
@@ -222,14 +225,14 @@ export default function ProjectDetail() {
         to={`/work/${next.slug}`}
         className="group mt-20 block border-t border-border pt-8"
       >
-        <span className="font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
+        <span className="font-sans text-[9px] tracking-[0.18em] text-muted uppercase">
           Next project
         </span>
-        <span className="mt-2 flex items-center justify-between gap-4 text-2xl font-semibold transition-colors group-hover:text-accent sm:text-3xl">
+        <span className="mt-2 flex items-baseline justify-between gap-4 font-serif text-3xl tracking-tight transition-colors group-hover:text-accent sm:text-4xl">
           {next.title}
           <span
             aria-hidden="true"
-            className="font-mono transition-transform duration-300 group-hover:translate-x-1"
+            className="font-mono text-base transition-transform duration-300 group-hover:translate-x-1"
           >
             →
           </span>
