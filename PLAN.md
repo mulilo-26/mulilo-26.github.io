@@ -1,270 +1,321 @@
-# Portfolio Rebuild — Plan
+# Portfolio Improvement Plan
 
 **Owner:** Emmanuel Mulilo
-**Status:** Stage 3 built — React + PWA app lives in `app/`. Stage 1 was superseded.
-**Last updated:** 2026-10-27
-**Working mode:** build-out. The staged teaching plan was set aside at the owner's request.
+**Site:** <https://mulilo-26.github.io>
+**Repo:** `mulilo-26/mulilo-26.github.io`
+**Status:** Active — post-rebuild improvements
+**Last updated:** 2026-11-30
+**Working mode:** build-out
+
+> This file replaces the original staged rebuild plan. The React + PWA rebuild is
+> complete and live; the old plan is preserved in git history. This document now
+> tracks the next round of work on the existing `app/`.
 
 ---
 
-## 1. Goals
+## 1. Purpose
 
-1. Replace the two mismatched HTML5 UP templates with one coherent, fast, accessible site.
-2. Make the site **content-driven** — adding a project is editing one file, not copy-pasting HTML.
-3. Ship a real **PWA** (installable, offline shell, update prompt).
-4. Look like the work of someone who understands systems: editorial layout, data-viz accents, restrained motion.
-5. Make project links **shareable** — /correct preview cards on LinkedIn/WhatsApp/X.
+The site is built, deployed, and content-complete enough to share. This plan
+focuses on the gaps that still limit its usefulness:
+
+1. Make every route a real, shareable page with correct HTTP status and metadata.
+2. Make the visual identity consistent across the page, social card, and icons.
+3. Put the two highest-value actions — see the work, download the CV — in front
+   of visitors immediately.
+4. Make the projects feel evidenced: dates, source links, and measured outcomes.
+5. Fix small accessibility and responsive issues without redesigning the site.
+6. Keep the build static, dependency-light, and easy to maintain.
+
+### Current strengths to protect
+
+- Content-driven project and site data.
+- Strong case-study writing: problem → constraints → approach → result → retrospective.
+- Accessible foundations: skip link, focus rings, reduced-motion handling, semantic landmarks.
+- Self-hosted variable font and a small asset footprint.
+- Installable PWA with an offline shell.
+- Static deployment with no backend or database.
 
 ### Non-goals
 
-- No backend, no database, no auth. Static hosting only (GitHub Pages).
-- No 3D/WebGL hero. Perf cost is not worth it.
-- No blog unless there is a real writing habit behind it.
-- No CMS. Markdown + git is the CMS.
+- No full redesign. The current Story-inspired editorial layout stays.
+- No backend, contact-form service, CMS, or database.
+- No blog unless there is a real, ongoing writing habit behind it.
+- No analytics until a tool and privacy stance are chosen.
+- No new UI framework, state library, or animation library.
+- No 3D/WebGL hero.
 
 ---
 
-## 2. Stack decision
+## 2. Current architecture
 
-### Path A — Vite + React SPA + PWA
-
-One `index.html` shell. React Router renders every route on the client. The service worker caches the shell and assets.
-
-**Pros**
-- Pure React. Every hour spent transfers directly to React job requirements.
-- Simplest mental model: one dev server, one bundle, no server/client boundary.
-- PWA is native to the architecture — the app shell *is* the thing you cache.
-- Route transitions, shared state (filters, command palette, theme) are trivial.
-- Largest ecosystem of examples and answers.
-
-**Cons**
-- **Blank HTML on first load.** Social crawlers (LinkedIn, WhatsApp, Slack, X) do not execute JS, so every project URL previews with the same generic card. Google *can* render JS but deprioritises it.
-- Needs a `404.html` copy of `index.html` to make deep links work on GitHub Pages.
-- Ships JS for content that is 95% text and images.
-- Slower LCP on cheap Android hardware — relevant for a Zambian audience.
-- Hand-rolling the content pipeline (markdown → routes → metadata).
-
-### Path B — Astro + React islands + PWA
-
-Every route is prerendered to static HTML at build time. React components hydrate only where marked (`client:load`, `client:visible`, etc.). Vite under the hood.
-
-**Pros**
-- **Real HTML per project page** → correct `<title>`, description, and OG image per case study. Link previews just work.
-- Near-zero JS on text-heavy pages; a case study can ship <10 KB of JS.
-- Content collections: a Zod schema validates frontmatter at build time. Bad data fails the build, not the page.
-- Still React — the filterable project grid, command palette, and theme toggle are React components using the same Tailwind/Motion skills.
-- PWA via `@vite-pwa/astro` — same Workbox engine as Path A.
-- Lighthouse scores are close to free, not a fight.
-
-**Cons**
-- New concept to learn: **hydration boundaries**. Knowing when a component is server-rendered vs interactive takes a week to internalise, and `window`-access bugs are the classic trap.
-- Full-page navigation unless you opt into client-side routing (`<ClientRouter />`).
-- More build moving parts than a plain SPA.
-- Slightly less "I built a React app" to point at — though "I chose the right tool because the site is content-first" is the more senior story.
-
-### Head-to-head, weighted for *this* site
-
-| Criterion | Weight | A | B |
-|---|---|---|---|
-| Case-study link previews / SEO | High | ✗ | ✓ |
-| Performance on low-end Android | High | ~ | ✓ |
-| Speed of adding new projects | High | ~ | ✓ |
-| PWA quality | Medium | ✓ | ✓ |
-| React skill-building | Medium | ✓ | ~ |
-| Setup + maintenance simplicity | Medium | ✓ | ~ |
-| All-React mental model | Low | ✓ | ✗ |
-
-### Decision (revised after confirming React experience = 0)
-
-Path B is still the better *end state* for this site — content-first, correct link previews, near-zero JS. But it is the wrong **starting point** when React itself is new: two unfamiliar models (React, plus Astro's server/client boundary) failing at the same time is the fastest way to stall.
-
-The stack is therefore **sequenced, not chosen once**:
-
-| Stage | Stack | Rationale |
-|---|---|---|
-| 1 | Existing static HTML/CSS/JS, modernized | A good site ships in ~1 week with zero new concepts |
-| 2 | React fundamentals, standalone exercises | One thing at a time, no deadline pressure |
-| 3 | Vite + React SPA + PWA (**Path A**) | Portfolio becomes the React project, with Stage 1 live as fallback |
-| 4 *(optional)* | Astro + React islands | Revisit once React is comfortable; migration cost ≈ 1 day |
-
-Path A is deliberately chosen for Stage 3: a single runtime is easier to debug while learning. Its SEO/OG weakness is acceptable for a first React build, and Stage 4 exists if it ever starts to matter.
-
-**Constraint that drove this:** the portfolio is the shop window. It must not be broken or unfinished for the entire duration of a learning curve.
-
-### Why Path B was tempting (kept for the record)
-
-Path B wins when React is already comfortable: prerendered HTML per route, per-project OG images, <10 KB JS on case studies, build-time content validation. The deciding factor is link previews — project links get shared on LinkedIn far more often than anyone inspects a bundle. Revisit in Stage 4 if performance or shareability becomes a real complaint.
-
-### Middle path, if you want all-React *and* prerendered HTML
-
-React Router 8 framework mode with `ssr: false` and a `prerender` list emits static HTML per route from a pure React codebase. It closes most of the SEO/OG gap. Cost: more config than plain Vite, and the `vite-plugin-pwa` integration needs verifying. This is the upgrade to consider at Stage 4 — not now.
-
-### Deltas if you later adopt Path B (Stage 4)
-
-Everything in §4–§9 is stack-agnostic, so the migration is mechanical:
-- `src/data/projects.ts` → content collections (same fields, MDX bodies).
-- React Router routes → file-based routes + prerendering.
-- `vite-plugin-pwa` → `@vite-pwa/astro`.
-- Per-route `<head>` via React 19 hoisting → native per-route `<head>` (better OG support).
-- Tailwind, tokens, and all React components carry over unchanged.
-
----
-
-## 3. Current site audit
-
-### Keep
-- The dark-green identity (it is distinctive and worth protecting).
-- The `localStorage` theme-toggle pattern — port the logic, not the code.
-- Both social links and the CV download concept.
-
-### Fix or remove
-| Issue | Action |
+| Area | Location |
 |---|---|
-| Two different templates (Dimension + Massively) | Replace with one design system |
-| jQuery + 5 template scripts | Delete; replace with React/CSS |
-| `user-scalable=no` in viewport | Remove — blocks pinch-zoom, a WCAG failure |
-| Contact form posts to `#` | Wire to Formspree/Web3Forms, or drop the form for mailto |
-| All 6 project cards + featured project are placeholders | Replace with real case studies |
-| Certificates table is 3× "Add Certificate Name Here" | Replace with real data or hide the section |
-| Sass-generated placeholder text visible to users (`Place your CV PDF at…`) | Remove before launch |
-| `href="#"` everywhere | Real links or nothing |
-| `package-lock.json` in `.gitignore` | Remove from ignore — lockfiles must be committed |
-| Duplicate `gitignore` + `.gitignore` | Keep `.gitignore` only |
-| 3.2 MB of jQuery + FontAwesome webfonts (.eot/.svg/.ttf) | Delete; use inline SVG icons |
-| `bg.jpg` at 396 KB | Re-encode to AVIF (~40 KB), add WebP fallback |
-| No favicon, no OG tags, no sitemap, no `robots.txt` | Add in Phase 6 |
-| HTML5 UP attribution | Only required while their design/code is in use. Replacing the templates removes the obligation — but keep the credit if any layout survives. |
+| App entry | `app/src/main.tsx` |
+| Routes | `app/src/App.tsx` |
+| Page components | `app/src/pages/` |
+| Shared components | `app/src/components/` |
+| Site metadata and navigation | `app/src/data/site.ts` |
+| Projects and case studies | `app/src/data/projects.ts` |
+| Design tokens and base styles | `app/src/index.css` |
+| Build and PWA config | `app/vite.config.ts` |
+| Post-build (404, sitemap) | `app/scripts/postbuild.mjs` |
+| SSR route smoke test | `app/scripts/ssr-smoke.tsx` |
+| Deployment | `.github/workflows/deploy.yml` |
+
+Stack: React 19, Vite 8, TypeScript, Tailwind 4, React Router, and
+`vite-plugin-pwa`. Static hosting on GitHub Pages.
+
+### Architecture decisions already made
+
+- **Path A (Vite + React SPA + PWA)** stays for now. The rebuild is complete and
+  the single-runtime model is easy to maintain.
+- **GitHub Pages** stays unless prerendering proves unworkable. Moving to
+  Cloudflare Pages or Netlify would add rewrites but also a host migration.
+- **Content lives in typed data files**, not a CMS. Adding a project should stay
+  a one-file edit.
+- **Prerendering is the next architectural step**, because the current SPA ships
+  an empty HTML shell and every deep link returns 404 to crawlers.
 
 ---
 
-## 4. Information architecture
+## 3. Evidence from the live site
 
-```
-/                 Home — hero, about, selected work, skills, certificates, contact
-/work             All projects, filterable by discipline (data / software / database)
-/work/[slug]      Case study: problem → constraints → approach → result → retrospective
-/resume           Web résumé + PDF download
-/404              Hand-built not-found page
-```
-
-Stage 1 maps this onto static files: `index.html`, `projects.html` (plus `work/<slug>.html` per case study), `resume.html`, `404.html`. Stage 3 reproduces the same URLs in React Router. Keep the paths stable — they are what gets shared.
-
-Home sections carry `#about`, `#skills`, and `#contact` anchors for backwards compatibility with the old links.
-
-**Case-study structure (the part that actually gets you hired):**
-1. One-sentence summary + role + timeline + stack chips.
-2. The problem, in the user's language.
-3. Constraints (time, data quality, hardware, scope).
-4. Approach — with one diagram or architecture sketch.
-5. Result — a number if at all possible.
-6. What I'd do differently. ← this signals maturity more than any framework choice.
-
----
-
-## 5. Design direction — Editorial data-viz
-
-**Reference feeling:** a technical report that someone with taste laid out. Swiss grid, oversized type, monospace metadata, hairline rules. Not a startup landing page, not a terminal cosplay.
-
-### Colour (OKLCH, dark-first)
-
-| Token | Dark | Light |
-|---|---|---|
-| `--bg` | `oklch(0.17 0.02 155)` | `oklch(0.98 0.005 155)` |
-| `--surface` | `oklch(0.22 0.025 155)` | `oklch(0.95 0.008 155)` |
-| `--text` | `oklch(0.95 0.01 155)` | `oklch(0.22 0.02 155)` |
-| `--muted` | `oklch(0.68 0.015 155)` | `oklch(0.48 0.015 155)` |
-| `--accent` | `oklch(0.78 0.17 152)` | `oklch(0.52 0.14 152)` |
-
-Accent is decorative only — never the sole carrier of meaning. Verify 4.5:1 on every text pair before launch.
-
-### Type
-- Display/body: one variable grotesque (Instrument Sans, Geist, or Space Grotesk), self-hosted, latin subset, `font-display: swap`.
-- Data/labels: one monospace (JetBrains Mono or IBM Plex Mono) for section numbers, stack chips, dates, metrics.
-- Scale: 1.25 ratio, clamped (`clamp(2.5rem, 8vw, 6rem)` for h1). `text-wrap: balance` on headings.
-
-### Signature elements
-- Numbered section labels: `01 — ABOUT`.
-- Hairline rules + generous negative space instead of cards everywhere.
-- Monospace metadata rows above each project.
-- Small stat blocks (`6 projects`, `3 languages`, `2023—2026`) — real numbers only.
-- Grain/noise texture at 2–3% opacity to kill the flat digital look.
-
-### Motion rules
-- 150–250 ms, `ease-out`, transform/opacity only.
-- One staggered reveal per section, once, via `IntersectionObserver` or scroll-driven CSS.
-- No parallax on mobile. No cursor followers.
-- Honour `prefers-reduced-motion: reduce` by disabling all of it.
-- Route transitions: plain navigation in v1. Native View Transitions are a Stage 4 enhancement.
-
-### Accessibility floor
-Skip link • semantic landmarks • visible `:focus-visible` rings • labelled form fields with `aria-describedby` errors • `color-scheme` declared • no text below 14 px • both themes tested for contrast.
+- `https://mulilo-26.github.io/work/air-gapped-notes` returns **HTTP 404**.
+  GitHub Pages serves `404.html`, which is a copy of `index.html`, so browsers
+  render the page but crawlers and social previews see a 404 and an empty shell.
+- The homepage HTML is only ~3.2 KB and contains no rendered content until JS runs.
+- `app/index.html` hardcodes the canonical URL as the homepage and hardcodes all
+  OG/Twitter tags. `usePageMeta` updates only `<title>` and the description.
+- `app/public/og.png` still uses the old green design from before the restyle.
+  The favicon and app icons use a beige/terracotta palette while the current site
+  is grey/black with an orange project accent.
+- The hero's only action is "Get started". The CV is one navigation step away.
+- On viewports below `lg`, the hero image appears before the name because of
+  `order-first`.
+- Body copy uses `font-weight: 300`, which is thin at 16px on a light background.
+- Every project has `year: null`, `timeline: null`, and
+  `links: { live: null, repo: null }`. SmartQueue has no metrics.
+- Homepage stats and the Work page headline are hardcoded to three projects.
+- The theme toggle uses `aria-pressed={isLight}`, which is ambiguous. The theme
+  always defaults to light instead of respecting the OS preference.
+- The project filter shows one project per discipline because there are only
+  three projects.
 
 ---
 
-## 6. Content model
+## 4. Priority 1 — Prerender routes and make metadata per-page
 
-The schema below is the single source of truth from Stage 1 onward. Only the *storage format* changes per stage.
+**Why:** Deep links currently return 404 and every page claims to be the homepage.
+This is the single biggest discoverability and sharing problem.
 
-### Stage 1 — `assets/data/projects.json`
+### Tasks
 
-No build step exists, so projects are a JSON array fetched by `projects.js` and rendered into the grid with vanilla JS. This is deliberate: it is the same shape Stage 3 will consume, and writing it now makes the React version feel familiar rather than new.
+1. **Extract the route table into a shared module** (for example
+   `app/src/routes.tsx`) so the browser router, the SSR smoke test, and the
+   prerender script all describe the same routes.
+2. **Add a prerender step to the build.** Recommended minimal approach:
+   - Render each known route with `renderToString` and `MemoryRouter`, similar to
+     `app/scripts/ssr-smoke.tsx`.
+   - Inject the rendered HTML into a copy of the built `index.html`.
+   - Write `dist/work/index.html`, `dist/resume/index.html`, and
+     `dist/work/<slug>/index.html`.
+   - Keep `dist/404.html` as the fallback for unknown paths.
+   - Hydrate prerendered roots with `hydrateRoot`; keep `createRoot` for a missing
+     or empty root so `npm run dev` still works.
+   - Alternative: migrate to React Router framework mode with `prerender`. This
+     is more correct long-term but a larger change; only choose it if the
+     migration is explicitly wanted.
+3. **Create a shared metadata function** used by both the client and prerender:
+   - title
+   - description
+   - canonical URL
+   - `og:title`, `og:description`, `og:url`, `og:image`, `og:image:alt`
+   - `twitter:title`, `twitter:description`, `twitter:image`
+   - optional per-project preview image
+4. **Update `app/src/lib/usePageMeta.ts`** to update all of the above on
+   client-side navigation, not just title and description.
+5. **Handle theme hydration** so prerendered HTML does not mismatch:
+   - Apply the saved or system theme before first paint, as the inline script
+     already does.
+   - Avoid theme-dependent markup in the prerendered header. Prefer CSS-driven
+     sun/moon icons and a static action label, or scope a
+     `suppressHydrationWarning` to the toggle if stateful labels are kept.
+6. **Update `app/scripts/postbuild.mjs`** to generate the prerendered files and a
+   sitemap with `<lastmod>`.
 
-```json
-{
-  "slug": "university-db-normalisation",
-  "title": "University Records Database",
-  "summary": "Normalised a 14-table flat schema to 3NF, cutting duplicate records by 38%.",
-  "role": "Sole developer",
-  "year": 2026,
-  "timeline": "6 weeks",
-  "stack": ["MySQL", "SQL", "Python"],
-  "metrics": [{ "label": "Duplicate rows", "value": "-38%" }],
-  "cover": "images/work/university-db/cover.avif",
-  "gallery": [],
-  "links": { "repo": "https://github.com/mulilo-26/..." },
-  "featured": true,
-  "order": 1,
-  "draft": false
-}
-```
+### Acceptance criteria
 
-### Stage 3 — `src/data/projects.ts`
+- `curl -I https://mulilo-26.github.io/work/air-gapped-notes` resolves to `200`
+  (a trailing-slash `301` from GitHub Pages is acceptable).
+- View-source on a project page contains its title, description, canonical URL,
+  and project-specific OG tags.
+- LinkedIn Post Inspector and the X card validator show the correct page.
+- No React hydration warnings in the console.
+- Unknown paths still show the 404 page.
+- `npm run build`, `npm run smoke`, and a new prerender check all pass.
 
-Same objects, typed. Case-study bodies become MDX (one file per project) once there is prose worth writing.
+### Risks / decisions
 
-**Blocking input needed from you:** every project above is still a placeholder. The site cannot launch on template copy. Minimum viable: 3 real projects with 1–2 screenshots each and a verifiable outcome.
-
----
-
-## 7. PWA specification
-
-**Manifest**
-- `name: "Emmanuel Mulilo — Portfolio"`, `short_name: "E. Mulilo"`
-- `start_url: "/"`, `scope: "/"`, `display: "standalone"`, `orientation: "any"`
-- `theme_color` / `background_color` matched to `--bg`
-- Icons: 192, 512, 1024 + one **maskable** 512 with safe-zone padding
-- `screenshots` (narrow + wide) so Android shows the richer install sheet
-- `shortcuts`: Work, Résumé, Contact
-- `categories: ["portfolio", "education"]`
-
-**Service worker (Workbox via `@vite-pwa/astro`)**
-- Precache: app shell, fonts, icons, critical CSS, last-built project index.
-- Images: `StaleWhileRevalidate`, 30-day expiry, 60-entry cap.
-- HTML: `NetworkFirst` with 3 s timeout → `/offline` fallback.
-- CV PDF: `NetworkFirst`, 7-day expiry (so an updated CV is never stale for long).
-
-**Install & update UX**
-- Capture `beforeinstallprompt`; show a quiet "Install app" affordance in the footer.
-- Hide it when `display-mode: standalone`.
-- iOS: no prompt exists — detect iOS Safari and show a one-line "Share → Add to Home Screen" hint.
-- `onNeedRefresh` → non-blocking toast: "New version available — Reload".
-- `onOfflineReady` → one-time toast.
-
-**Honest framing:** the PWA is a differentiator *signal*, not a user need. Keep it to ~half a day of work.
+- Prerendering adds a build step and a small risk of hydration drift. The existing
+  SSR smoke test makes this tractable.
+- Decide between minimal prerender and a React Router framework migration.
+- Decide whether GitHub Pages stays the host.
 
 ---
 
-## 8. Performance & quality budgets
+## 5. Priority 2 — Refresh brand and social assets
+
+**Why:** The social card predates the current design, and the icon palette does not
+match the site.
+
+### Tasks
+
+1. Regenerate `app/public/og.png` at 1200×630 in the current visual language.
+2. Add `og:image:alt` and make the image path easy to change per route.
+3. Decide the brand palette:
+   - Option A: unify the favicon/app icons with the site's grey/black/orange
+     palette.
+   - Option B: keep the beige/terracotta mark but use it consistently as an accent
+     across the site and OG card.
+4. Regenerate `favicon.svg`, `icon-192.png`, `icon-512.png`, and
+   `icon-maskable-512.png` if the palette changes.
+5. Keep each asset reasonably small and verify maskable safe-area padding.
+
+### Acceptance criteria
+
+- The OG image visually matches the current site.
+- Favicon, PWA icons, and OG card share one intentional palette.
+- Assets are under a sensible size budget.
+- Social previews render correctly on at least LinkedIn and X.
+
+---
+
+## 6. Priority 3 — Hero actions, mobile order, and typography
+
+**Why:** Visitors should see the name and the two useful actions first, especially
+on mobile.
+
+### Tasks
+
+1. In `app/src/pages/Home.tsx`:
+   - Remove `order-first` from the image so the name and tagline come first on
+     mobile; keep the desktop split.
+   - Replace "Get started" with a specific action, for example "Read the case
+     studies".
+   - Add a secondary "Download CV" action when `site.cvAvailable` is true.
+   - Optionally add a compact CV link in the header, but do not crowd the mobile nav.
+2. In `app/src/index.css`:
+   - Use `font-weight: 400` for body copy.
+   - Keep `font-weight: 300` for `.display` and large headings.
+   - Check the result at 320 px, 768 px, and 1440 px.
+3. Verify that the hero still fits `100svh` on desktop after the text changes.
+
+### Acceptance criteria
+
+- At 320 px wide, the name and tagline are visible before the image.
+- The CV downloads as a PDF from the hero.
+- Body text is comfortable to read in both themes.
+- No layout shift introduced by the image.
+
+---
+
+## 7. Priority 4 — Add proof and context to projects
+
+**Why:** The case studies are good, but the site does not show dates, source code,
+or measured outcomes.
+
+### Tasks
+
+1. In `app/src/data/projects.ts`:
+   - Fill `year` and/or `timeline` for every project where the date is known.
+   - Add `links.repo` and `links.live` where public.
+   - For the autonomous portfolio agent, link to this repository as the artifact.
+   - For private projects, add a short "source available on request" note rather
+     than leaving the field silently empty. Add an optional `links.note` field if
+     that is cleaner than prose.
+   - Add SmartQueue metrics: latency under load before/after, throughput trade-off,
+     or another measured number. Only use numbers that exist.
+   - Consider adding one real cover image or architecture diagram per project;
+     the drawn artwork can remain as a fallback.
+2. Reframe homepage stats in `app/src/data/site.ts`:
+   - Replace "01 Reverted experiment" with a stronger proof point, for example
+     "0 network calls" or "3 systems measured".
+   - Derive project counts from `projects.length` instead of hardcoding `03`.
+3. Make the Work page headline count-aware instead of "Three systems, three
+   constraints" (`app/src/pages/Work.tsx`).
+4. Add a "last updated" date to the resume page and to the downloadable CV label
+   ("PDF, 60 KB" or the current size).
+5. Decide whether the discipline filter stays. With three projects it shows one
+   result per filter; either keep it for growth or hide it until the catalogue is
+   larger.
+
+### Acceptance criteria
+
+- Project pages show a date and a source/demo link where available.
+- No hardcoded project counts remain in copy.
+- SmartQueue has at least one outcome metric, or an explicit statement that the
+  result was qualitative.
+- Stats on the homepage are accurate and generated from data.
+
+---
+
+## 8. Priority 5 — Accessibility and theme polish
+
+**Why:** These are low-risk improvements that make the site feel more polished.
+
+### Tasks
+
+1. **Theme toggle semantics** (`app/src/components/ThemeToggle.tsx`):
+   - Prefer `role="switch"` with `aria-checked={theme === "dark"}` and a label such
+     as "Dark mode"; if hydration makes stateful labels awkward, use a plain
+     button with a static action label such as "Toggle colour theme" and no
+     `aria-pressed`.
+2. **System theme preference** (`app/src/lib/useTheme.ts`):
+   - On first visit, default to `prefers-color-scheme: dark` when set.
+   - Keep the explicit saved choice as the override.
+   - Keep the pre-paint inline script in sync so there is no flash.
+3. **Tap targets:**
+   - Increase the theme toggle to at least 44×44 px on touch.
+   - Check nav links and footer links for comfortable targets at 320 px.
+4. **Mobile header:**
+   - Test at 280–320 px. If the four nav items crowd the logo and toggle, collapse
+     the nav into a menu below `sm`.
+5. **Print styles:**
+   - Verify the resume prints cleanly, or rely on the PDF and remove misleading
+     print rules.
+6. **Minor SEO:**
+   - Add `og:image:alt`.
+   - Add `<lastmod>` to the sitemap.
+   - Consider `rel="me"` on GitHub and LinkedIn links.
+
+### Acceptance criteria
+
+- Axe or Lighthouse reports no new accessibility violations.
+- Keyboard navigation works in both themes.
+- A first-time visitor with OS dark mode gets the dark theme without a flash.
+- The header fits at 320 px.
+
+---
+
+## 9. Priority 6 — Optional content and discovery work
+
+Only pursue after the items above are stable.
+
+1. **Notes / short write-ups:** a small section for technical notes such as
+   "measuring bufferbloat on an LTE link" or "what fit in 8 GB of RAM". Revisit
+   only if there is an ongoing writing habit.
+2. **Evidence visuals:** a latency chart for SmartQueue, a simple RAG architecture
+   diagram, or a sanitized agent log. These are stronger than abstract artwork.
+3. **Scroll-spy** for the case-study section nav.
+4. **Privacy-friendly analytics:** GoatCounter or Plausible, if the owner wants to
+   know which projects recruiters open.
+5. **Per-project OG images** generated from the project title and artwork.
+
+---
+
+## 10. Performance and quality budgets
+
+Carried forward from the rebuild, still relevant:
 
 | Metric | Target |
 |---|---|
@@ -275,128 +326,68 @@ Same objects, typed. Case-study bodies become MDX (one file per project) once th
 | JS shipped, case study | < 30 KB gzip |
 | Lighthouse (all four) | ≥ 95 |
 | axe violations | 0 |
-| Contrast | ≥ 4.5:1 both themes |
+| Contrast | ≥ 4.5:1 in both themes |
 
-Enforcement: Lighthouse CI in the deploy workflow; `pnpm build` fails on schema errors; `astro check` for types.
-
----
-
-## 9. SEO & sharing
-
-- Per-route `<title>`, description, canonical.
-- OG + Twitter cards, 1200×630, **generated per project at build** (sharp/satori) so no manual asset work.
-- JSON-LD: `Person` on home, `CreativeWork` on each case study.
-- `@astrojs/sitemap` + `robots.txt`.
-- Human-readable slugs (`/work/university-db-normalisation`, not `/work/p1`).
-- Custom domain later? Not required — `mulilo-26.github.io` is fine and the OG tags work regardless.
+Prerendering is the main lever for LCP and link previews. Avoid adding client JS
+for content that can ship as HTML.
 
 ---
 
-## 10. Deployment
+## 11. Suggested implementation order
 
-`.github/workflows/deploy.yml`:
-- Trigger: push to `main`.
-- Node 24, pnpm with cache.
-- `pnpm install --frozen-lockfile && pnpm build`
-- `actions/upload-pages-artifact` → `actions/deploy-pages`
-- Permissions: `pages: write`, `id-token: write`; `concurrency: pages`.
-- Emit `.nojekyll` in `dist` (Astro does not need it, but it costs nothing and prevents surprises).
+1. **Foundation:** shared route table + metadata module + prerender + hydration.
+2. **Assets:** OG image and icon palette.
+3. **First impression:** hero actions, mobile order, body weight.
+4. **Proof:** project dates, links, metrics, dynamic stats.
+5. **Polish:** theme semantics, system preference, tap targets, print, sitemap.
+6. **Optional:** notes, evidence visuals, analytics.
 
-Keep the current site live on `main` until the rebuild is deployable; build on `redesign`.
+Each phase should end with:
 
-GitHub Pages has no native PR previews. If you want them, point Cloudflare Pages at the repo — free, and it builds previews per branch.
+```bash
+cd app
+npm run typecheck
+npm run lint
+npm run build
+npm run smoke
+```
 
----
-
-## 11. Roadmap
-
-### Stage 1 — Modernize the static site (~8–15 h)
-
-No frameworks. Nothing to install. Ships live.
-
-| # | Task | Detail |
-|---|---|---|
-| 1.1 | Real content | Replace all placeholder projects, certificates, and the CV PDF. **Longest task — start here.** |
-| 1.2 | Correctness + a11y | Remove `user-scalable=no`; real contact endpoint (Formspree/Web3Forms); fix `href="#"`; delete user-facing instructions like "Place your CV PDF at…"; skip link; focus rings; contrast pass |
-| 1.3 | Performance | Delete jQuery + 5 template scripts; replace FontAwesome webfonts with inline SVG; re-encode `bg.jpg` to AVIF/WebP; subset fonts |
-| 1.4 | Design refresh | Apply the editorial data-viz direction (§5) within the existing templates: OKLCH tokens, type scale, numbered section labels, hairline rules, mono metadata |
-| 1.5 | Sharing + SEO | OG/Twitter tags with a 1200×630 image, favicon, `sitemap.xml`, `robots.txt`, JSON-LD `Person` |
-| 1.6 | Repo hygiene | Un-ignore `package-lock.json`; delete the duplicate `gitignore`; archive old assets |
-| 1.7 | Deploy | Confirm `main` builds and serves correctly on Pages |
-
-**Exit:** zero placeholder strings, Lighthouse ≥ 90, both themes pass contrast, CV downloads, contact form delivers.
-
-### Stage 2 — React fundamentals (~15–25 h)
-
-Standalone exercises, **not** the portfolio. Order matters.
-
-1. JSX, components, props
-2. Rendering lists + `key`
-3. `useState` and why state is not a variable
-4. Events and controlled forms
-5. Conditional rendering and composition
-6. `useEffect` and data loading (last — it is the most misunderstood)
-7. TypeScript basics *(types only, keep it light)*
-
-**Practice builds:** filterable card grid → theme toggle → small data table with sorting.
-
-**Exit:** you can build a component that takes data as props and renders a filterable list without following a tutorial.
-
-### Stage 3 — Rebuild as React + PWA (~30–50 h)
-
-Built on branch `react-rebuild`; Stage 1 stays live on `main` throughout. Swap only when the new site is genuinely better.
-
-| # | Task |
-|---|---|
-| 3.1 | Install Node 24 LTS + pnpm; scaffold Vite + React + TS; empty deploy succeeds |
-| 3.2 | Port design tokens to Tailwind v4 `@theme`; rebuild theme toggle locally |
-| 3.3 | Sections as components: Hero, About, Projects, Skills, Certificates, Contact |
-| 3.4 | Content as typed data files — no hand-written repeated markup |
-| 3.5 | React Router; `/work` and `/work/[slug]`; `404.html` fallback for Pages |
-| 3.6 | PWA (manifest, icons, Workbox, install + update UX, offline page) — **do this last** |
-| 3.7 | QA against §8 budgets; swap Pages source; archive Stage 1 |
-
-**Deliberately cut from v1:** Motion library, command palette, filterable grid, View Transitions, any WebGL.
-
-**Exit:** §13 Definition of done, Stage 3.
+Plus a manual check at 320 px, 768 px, and 1440 px in light and dark mode, with
+reduced motion enabled, and a keyboard-only pass.
 
 ---
 
-## 12. Blockers & open questions
+## 12. Open questions
 
-1. **No package manager.** `node v18.19.1` only — EOL since April 2025, and `npm`/`npx`/`pnpm` are all absent. Blocks **Stage 3** only; Stage 1 needs nothing but an editor and a browser.
-2. **No CV PDF.** `assets/resume/` contains only a README. The download button is currently dead. *Blocks Stage 1 launch.*
-3. **No real project content.** Six placeholder cards. *Blocks Stage 1 launch — this is the critical path.*
-4. **No real certificates.** Table is placeholder. Hide the section until there are entries.
-5. **Contact delivery.** Static hosting has no server. Choose: Formspree, Web3Forms, or `mailto:`. *Blocks Stage 1 launch.*
-6. **Analytics.** Recommend Plausible/Umami/GoatCounter (privacy-friendly, no cookie banner). Or none — also a valid answer.
-7. **Custom domain?** Optional. Say now if wanted, since it affects canonical URLs.
-8. **Weekly time budget.** The estimates assume 6–8 h/week. Tell me the real number and I will re-cut the stages.
+1. **Prerender approach:** minimal `renderToString` prerender, or migrate to React
+   Router framework mode? Recommendation: minimal prerender first.
+2. **Hosting:** stay on GitHub Pages, or move to Cloudflare Pages/Netlify for
+   rewrite support? Recommendation: stay, because prerendering helps SEO anyway.
+3. **Brand palette:** unify the beige/terracotta icon mark with the grey/orange
+   site, or keep it as a separate mark?
+4. **Banner:** keep the SVG landscape, or replace it with a real photo or a
+   project-specific visual? If a photo, provide the asset and alt text.
+5. **Project links:** which repos are public? Can the autonomous-agent project link
+   to this repository?
+6. **Project dates:** what years or timelines should be shown?
+7. **SmartQueue numbers:** are there recorded latency/throughput measurements, or
+   should the result stay qualitative?
+8. **Filter:** keep the discipline filter for future projects, or hide it until
+   there are more than three?
+9. **Notes section:** is there a real writing habit to justify it now?
+10. **Analytics:** any preference, or leave it out for now?
 
 ---
 
 ## 13. Definition of done
 
-### Stage 1 — static site
-
-- [ ] Zero placeholder strings anywhere; certificates section hidden if empty
-- [ ] CV PDF downloads successfully
-- [ ] Contact form delivers to a real inbox
-- [ ] Pinch-zoom works; skip link; visible focus rings; both themes ≥ 4.5:1
-- [ ] jQuery, template scripts, and webfonts removed
-- [ ] OG tags render a correct card when the URL is pasted into LinkedIn
-- [ ] Lighthouse ≥ 90 across all four categories
-- [ ] Keyboard-only navigation works end to end
-
-### Stage 3 — React rebuild
-
-- [ ] One design system, no residual template code
-- [ ] Real content in every section; zero placeholders
-- [ ] `/work/[slug]` pages render correctly and deep-link without 404
-- [ ] Installable PWA on Android; add-to-home-screen works on iOS
-- [ ] Offline reload shows a usable page, not a browser error
-- [ ] Lighthouse ≥ 95 × 4; axe clean; keyboard-only navigable
-- [ ] Both themes meet contrast, no flash on load
-- [ ] Deploy is automated; `main` always reflects production
-- [ ] README rewritten to match reality
-- [ ] Old URLs (`/#about`, `projects.html`) still resolve or redirect
+- [ ] Every known route returns `200` after the expected trailing-slash redirect.
+- [ ] Every route has unique title, description, canonical, and OG/Twitter tags.
+- [ ] Social previews show the current design and the correct project.
+- [ ] The hero puts the name, work link, and CV first on mobile and desktop.
+- [ ] Every project shows a date and either a source link or an explicit privacy note.
+- [ ] Homepage and Work copy no longer hardcode the number of projects.
+- [ ] Theme respects the OS preference and the toggle is unambiguous to screen readers.
+- [ ] `npm run typecheck`, `npm run lint`, `npm run build`, and `npm run smoke` pass.
+- [ ] The site has been checked at 320 px, 768 px, and 1440 px in both themes.
+- [ ] Lighthouse categories are ≥ 95 and axe reports no violations.

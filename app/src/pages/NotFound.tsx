@@ -1,10 +1,6 @@
 import { Link } from 'react-router'
-import { usePageMeta } from '../lib/usePageMeta'
-import { site } from '../data/site'
 
 export default function NotFound() {
-  usePageMeta(`Page not found | ${site.name}`)
-
   return (
     <div className="mx-auto flex max-w-3xl flex-col items-start px-6 py-24 sm:py-32">
       <p className="text-xs tracking-[0.22em] text-accent uppercase">

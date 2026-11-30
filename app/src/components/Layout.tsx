@@ -3,9 +3,11 @@ import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
 import { SkipLink } from '../components/SkipLink'
+import { usePageMeta } from '../lib/usePageMeta'
 
 export default function Layout() {
   const { pathname, hash } = useLocation()
+  usePageMeta()
 
   useEffect(() => {
     if (!hash) return

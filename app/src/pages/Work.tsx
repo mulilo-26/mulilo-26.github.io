@@ -1,15 +1,8 @@
 import { useState } from 'react'
 import { Spotlight } from '../components/Spotlight'
 import { disciplines, projects } from '../data/projects'
-import { site } from '../data/site'
-import { usePageMeta } from '../lib/usePageMeta'
 
 export default function Work() {
-  usePageMeta(
-    `Work | ${site.name}`,
-    'Selected projects across local AI, developer tooling, and networking.',
-  )
-
   const [filter, setFilter] = useState('All')
   const shown =
     filter === 'All'

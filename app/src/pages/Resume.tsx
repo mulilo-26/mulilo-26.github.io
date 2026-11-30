@@ -1,7 +1,6 @@
 import { Link } from 'react-router'
 import { projects } from '../data/projects'
 import { education, site, skills } from '../data/site'
-import { usePageMeta } from '../lib/usePageMeta'
 
 function Heading({ children }: { children: string }) {
   return (
@@ -12,11 +11,6 @@ function Heading({ children }: { children: string }) {
 }
 
 export default function Resume() {
-  usePageMeta(
-    `Résumé | ${site.name}`,
-    `${site.name} — ${site.role}. Education, technical skills, and selected projects.`,
-  )
-
   return (
     <div className="mx-auto max-w-4xl px-6 py-14 sm:py-20">
       <p className="text-xs tracking-[0.22em] text-accent uppercase">

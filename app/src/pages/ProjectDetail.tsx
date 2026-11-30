@@ -2,8 +2,6 @@ import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { ProjectCover } from '../components/ProjectCover'
 import { getProject, nextProject } from '../data/projects'
-import { site } from '../data/site'
-import { usePageMeta } from '../lib/usePageMeta'
 import NotFound from './NotFound'
 
 function MetaRow({ label, value }: { label: string; value: string }) {
@@ -50,11 +48,6 @@ const sections = [
 export default function ProjectDetail() {
   const { slug } = useParams()
   const project = getProject(slug)
-
-  usePageMeta(
-    project ? `${project.title} | ${site.name}` : `Page not found | ${site.name}`,
-    project?.summary,
-  )
 
   if (!project) return <NotFound />
 

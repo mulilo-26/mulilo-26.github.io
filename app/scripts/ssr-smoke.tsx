@@ -1,61 +1,34 @@
-import type { ReactElement } from 'react'
 import { renderToString } from 'react-dom/server'
-import { MemoryRouter, Route, Routes } from 'react-router'
-import Home from '../src/pages/Home'
-import NotFound from '../src/pages/NotFound'
-import ProjectDetail from '../src/pages/ProjectDetail'
-import Resume from '../src/pages/Resume'
-import Work from '../src/pages/Work'
+import { createMemoryRouter, RouterProvider } from 'react-router'
+import { appRouteTree } from '../src/routes'
 
 type Case = {
   url: string
-  pattern: string
-  element: ReactElement
   /** Text that must appear in the output — guards against a route silently 404ing. */
   expect: string
 }
 
 const cases: Case[] = [
-  { url: '/', pattern: '/', element: <Home />, expect: 'Air-Gapped Notes' },
-  { url: '/work', pattern: '/work', element: <Work />, expect: 'SmartQueue LTE' },
-  {
-    url: '/work/air-gapped-notes',
-    pattern: '/work/:slug',
-    element: <ProjectDetail />,
-    expect: 'privacy-first',
-  },
+  { url: '/', expect: 'Air-Gapped Notes' },
+  { url: '/work', expect: 'SmartQueue LTE' },
+  { url: '/work/air-gapped-notes', expect: 'privacy-first' },
   {
     url: '/work/autonomous-portfolio-agent',
-    pattern: '/work/:slug',
-    element: <ProjectDetail />,
     expect: 'Autonomous Portfolio Management Agent',
   },
-  {
-    url: '/work/smartqueue-lte',
-    pattern: '/work/:slug',
-    element: <ProjectDetail />,
-    expect: 'SmartQueue LTE',
-  },
-  {
-    url: '/resume',
-    pattern: '/resume',
-    element: <Resume />,
-    expect: 'The Copperbelt University',
-  },
-  { url: '/nope', pattern: '*', element: <NotFound />, expect: 'Not found' },
+  { url: '/work/smartqueue-lte', expect: 'SmartQueue LTE' },
+  { url: '/resume', expect: 'The Copperbelt University' },
+  { url: '/nope', expect: 'Not found' },
 ]
 
 let failed = 0
 
 for (const testCase of cases) {
   try {
-    const html = renderToString(
-      <MemoryRouter initialEntries={[testCase.url]}>
-        <Routes>
-          <Route path={testCase.pattern} element={testCase.element} />
-        </Routes>
-      </MemoryRouter>,
-    )
+    const router = createMemoryRouter(appRouteTree, {
+      initialEntries: [testCase.url],
+    })
+    const html = renderToString(<RouterProvider router={router} />)
 
     const hasContent = html.includes(testCase.expect)
     if (!hasContent) failed += 1

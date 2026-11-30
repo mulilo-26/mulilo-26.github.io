@@ -5,7 +5,6 @@ import { SectionIntro } from '../components/SectionIntro'
 import { Spotlight } from '../components/Spotlight'
 import { projects } from '../data/projects'
 import { education, site, skills, stats } from '../data/site'
-import { usePageMeta } from '../lib/usePageMeta'
 
 const facts = [
   { label: 'School', value: education.school },
@@ -15,8 +14,6 @@ const facts = [
 ]
 
 export default function Home() {
-  usePageMeta(`${site.name} | ${site.role}`, site.summary)
-
   return (
     <>
       {/* Banner: words on one half, a full-bleed picture on the other. */}
