@@ -13,6 +13,8 @@ export const site = {
   location: 'Copperbelt, Zambia',
   /** Swap for your own photo, e.g. '/banner.jpg' placed in app/public/. */
   bannerImage: '/banner.svg',
+  /** Describe the picture for screen readers once it is a real photo. */
+  bannerAlt: '',
   github: 'https://github.com/mulilo-26',
   linkedin: 'https://www.linkedin.com/in/emmanuel-mulilo-7b3078191/',
   url: 'https://mulilo-26.github.io',

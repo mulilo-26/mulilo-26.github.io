@@ -16,10 +16,10 @@ const facts = [
 export default function Home() {
   return (
     <>
-      {/* Banner: words on one half, a full-bleed picture on the other. */}
-      <section className="grid border-b border-border lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2">
-        <div className="onload-up flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-[12%]">
-          <h1 className="display text-6xl sm:text-7xl xl:text-8xl">{site.name}</h1>
+      {/* Banner, as in Story: side by side in landscape, picture on top in portrait. */}
+      <section className="grid border-b border-border landscape:min-h-[calc(100svh-4rem)] landscape:grid-cols-2">
+        <div className="onload-up flex flex-col justify-center px-6 py-12 portrait:items-center portrait:text-center sm:px-12 lg:px-[12%]">
+          <h1 className="display text-[clamp(3rem,6.5vw,6rem)]">{site.name}</h1>
           <p className="mt-6 text-2xl leading-relaxed">{site.tagline}</p>
           <p className="mt-6 text-lg leading-relaxed text-muted">
             {site.role}, based in {site.location}. Open to internships.
@@ -31,10 +31,10 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="onload-in relative order-first min-h-72 sm:min-h-96 lg:order-none">
+        <div className="onload-in relative min-h-64 portrait:order-first portrait:h-[45svh]">
           <img
             src={site.bannerImage}
-            alt=""
+            alt={site.bannerAlt}
             className="absolute inset-0 h-full w-full object-cover"
           />
         </div>

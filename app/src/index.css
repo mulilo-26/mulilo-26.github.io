@@ -111,6 +111,12 @@ h4 {
     border-color 0.2s;
 }
 
+/* Smaller button for project cards. */
+.pill-sm {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.75rem;
+}
+
 .pill:hover {
   border-color: var(--color-text);
   background-color: color-mix(in srgb, var(--color-text) 6%, transparent);
